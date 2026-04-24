@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Outburst | Streetwear & Attitude</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #ececec;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #151515;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f0a500;
+      border-radius: 10px;
+    }
+
+    /* Navigation - FIRE */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: #000000dd;
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #f0a50055;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .logo-area:hover {
+      transform: scale(1.02);
+    }
+    .logo-icon {
+      background: linear-gradient(145deg, #f0a500, #ff6b00);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #000;
+      transform: rotate(2deg);
+      box-shadow: 0 0 14px #f0a500aa;
+    }
+    .logo-text {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #fff, #f0a500);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tagline {
+      font-size: 0.65rem;
+      color: #f0a500cc;
+      letter-spacing: 1px;
+    }
+
+    /* nav links (onion layers) */
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-link {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.2s;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #f0a500;
+      border-bottom-color: #f0a500;
+    }
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      background: #1e1e1e;
+      padding: 8px 14px;
+      border-radius: 60px;
+      transition: 0.2s;
+      border: 1px solid #f0a50055;
+      margin-left: 12px;
+    }
+    .cart-icon:hover {
+      background: #f0a50022;
+      border-color: #f0a500;
+    }
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: #f0a500;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.7rem;
+      border-radius: 30px;
+      padding: 2px 8px;
+      min-width: 20px;
+    }
+
+    /* sections */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .page-section.active-section {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    /* HERO prologue */
+    .hero-prologue {
+      text-align: center;
+      margin: 2rem 0 3rem;
+    }
+    .hero-prologue h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #fff, #f0a500, #ff6b00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .prologue-text {
+      max-width: 750px;
+      margin: 1.2rem auto;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #bbbbbb;
+    }
+    .outfit-quote {
+      font-style: italic;
+      border-left: 4px solid #f0a500;
+      background: #111111aa;
+      padding: 1.2rem;
+      border-radius: 28px;
+      max-width: 700px;
+      margin: 2rem auto;
+    }
+
+    /* product grid for collection */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .product-card {
+      background: #111;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      border: 1px solid #2a2a2a;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #f0a500;
+      box-shadow: 0 20px 30px -10px #000000ee;
+    }
+    .product-img {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #1c1c1c;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+    }
+    .badge {
+      background: #f0a500dd;
+      color: #000;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 0.7rem;
+      backdrop-filter: blur(2px);
+    }
+    .product-info {
+      padding: 1.2rem;
+    }
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .product-price {
+      color: #f0a500;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin: 8px 0;
+    }
+    .add-to-cart {
+      width: 100%;
+      background: #f0a500;
+      border: none;
+      padding: 12px;
+      font-weight: 700;
+      border-radius: 60px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+    .add-to-cart:hover {
+      background: #ffbb33;
+      transform: scale(0.97);
+    }
+
+    /* testimonials section */
+    .testimonials {
+      background: #0e0e0e;
+      border-radius: 40px;
+      padding: 2.5rem 2rem;
+      margin: 3rem 0;
+      border: 1px solid #2c2c2c;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+    }
+    .testimonial-card {
+      background: #151515;
+      padding: 1.5rem;
+      border-radius: 32px;
+      max-width: 320px;
+      border-left: 4px solid #f0a500;
+    }
+
+    /* cart modal (same as before) */
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000dd;
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 1100;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .cart-modal.open {
+      visibility: visible;
+      opacity: 1;
+    }
+    .cart-panel {
+      background: #0c0c0c;
+      width: 450px;
+      max-width: 90%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 1.5rem;
+      border-left: 3px solid #f0a500;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-bottom: 1px solid #333;
+      padding-bottom: 1rem;
+    }
+    .cart-items {
+      margin: 1.5rem 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      background: #1a1a1a;
+      padding: 0.8rem;
+      border-radius: 20px;
+    }
+    .cart-total {
+      font-size: 1.4rem;
+      font-weight: bold;
+      border-top: 1px solid #333;
+      padding-top: 1rem;
+      text-align: right;
+    }
+    .checkout-btn {
+      background: #f0a500;
+      border: none;
+      padding: 14px;
+      font-weight: bold;
+      border-radius: 40px;
+      margin: 1rem 0;
+      cursor: pointer;
+    }
+    .clear-cart {
+      background: transparent;
+      border: 1px solid #ff5555;
+      color: #ff8888;
+      padding: 8px;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+    .billing-section input, .billing-section textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      background: #1f1f1f;
+      border: 1px solid #333;
+      border-radius: 24px;
+      color: white;
+    }
+    .order-message {
+      background: #2a2a2a;
+      padding: 12px;
+      border-radius: 24px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #222;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 800px) {
+      .nav-links { gap: 1rem; }
+      .hero-prologue h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo-area" id="homeLogoBtn">
+    <div class="logo-icon"><i class="fas fa-bomb"></i></div>
+    <div>
+      <span class="logo-text">Danish Khan</span>
+      <div class="tagline">E Com //Solutions </div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="nav-link" data-section="home">⌂ HOME</a>
+    <a href="#" class="nav-link" data-section="collection">⚡ COLLECTION</a>
+    <a href="#" class="nav-link" data-section="testimonialsNav">🔥 TESTIMONIALS</a>
+    <div class="cart-icon" id="openCartBtn">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+<!-- HOME SECTION (Prologue + intro outfits) -->
+<section id="homeSection" class="page-section active-section">
+  <div class="container">
+    <div class="hero-prologue">
+      <h1>Unleash the <span style="color:#f0a500;">Style </span> </h1>
+      <div class="prologue-text">
+        <strong>Born from the streets, fueled by defiance.</strong> Outburst isn't just clothing — it's a statement. 
+        Our drops merge raw aesthetics with uncompromising comfort. Every stitch screams attitude. 
+        This is your armor.
+      </div>
+      <div class="outfit-quote">
+        <i class="fas fa-fire-flame" style="color:#f0a500;"></i> “We don't follow trends — we start explosions. Premium fabrics, bold graphics, and a fit that commands respect.”
+        <div style="margin-top:12px; font-weight:300;">— Danish Khan Ecom</div>
+      </div>
+    </div>
+    <!-- Featured mini prologue outfits -->
+    <div class="section-title" style="font-size:1.6rem;">⚡ signature silhouettes</div>
+    <div class="products-grid" id="featuredProProducts"></div>
+    <div style="text-align: center; margin-top: 1rem;">
+      <button class="add-to-cart" style="width:auto; padding:10px 30px;" id="exploreCollectionBtn">EXPLORE FULL COLLECTION →</button>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION SECTION (Full product catalog) -->
+<section id="collectionSection" class="page-section">
+  <div class="container">
+    <div class="hero-prologue" style="margin: 1rem 0 0;">
+      <h1>full <span style="color:#f0a500;">arsenal</span></h1>
+      <div class="prologue-text">Every piece tells a story. Grab your favorite before it vanishes.</div>
+    </div>
+    <div class="products-grid" id="fullCollectionGrid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION (standalone) -->
+<section id="testimonialsNavSection" class="page-section">
+  <div class="container">
+    <div class="testimonials" style="margin-top:0;">
+      <div class="section-title">🔥 VOICES OF THE REBELLION 🔥</div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card"><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><div class="testimonial-text">"Outburst hoodie is like wearing a cloud of rebellion. The fit, the quality — unmatched. COD was buttery smooth!"</div><div class="testimonial-name">— RENEE D.</div></div>
+        <div class="testimonial-card"><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><div class="testimonial-text">"Finally a brand that understands streetwear soul. Cargo pants are durable and aesthetic. Will buy again 🔥"</div><div class="testimonial-name">— MALIK S.</div></div>
+        <div class="testimonial-card"><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><i class="fas fa-star" style="color:#f0a500;"></i><div class="testimonial-text">"The oversized tee is my daily armor. Plus Cash on Delivery = trust. Outburst killing the game."</div><div class="testimonial-name">— JESSICA W.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <i class="fas fa-bolt"></i> OUTBURST — cash on delivery • free shipping worldwide • authentic fits
+</footer>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="cart-modal">
+  <div class="cart-panel">
+    <div class="cart-header"><span><i class="fas fa-shopping-bag"></i> burst bag</span><span class="close-cart" id="closeCartBtn">&times;</span></div>
+    <div class="cart-items" id="cartItemsList"><div style="text-align:center;">empty</div></div>
+    <div class="cart-total" id="cartTotalPrice">Total: $0.00</div>
+    <div class="billing-section">
+      <input type="text" id="fullName" placeholder="Full name *">
+      <input type="email" id="email" placeholder="Email">
+      <input type="tel" id="phone" placeholder="Phone *">
+      <textarea id="address" rows="2" placeholder="Full address *"></textarea>
+    </div>
+    <button class="checkout-btn" id="placeOrderBtn"><i class="fas fa-truck"></i> PLACE ORDER (CASH ON DELIVERY)</button>
+    <button class="clear-cart" id="clearCartBtn"><i class="fas fa-trash-alt"></i> Clear cart</button>
+    <div id="orderStatusMsg" class="order-message"></div>
+  </div>
+</div>
+
+<script>
+  // ------------- PRODUCT DATABASE (with FREE stock images from picsum + unsplash style but using reliable placeholder images with fashion vibe)
+  const products = [
+    { id: 1, name: "Outburst 'Riot' Oversized Tee", price: 49.99, image: "https://picsum.photos/id/20/400/500", category: "tees", emojiBg: "🔥" },
+    { id: 2, name: "Anarchy Cargo Pants", price: 89.99, image: "https://picsum.photos/id/0/400/500", category: "bottoms" },
+    { id: 3, name: "Static Hoodie", price: 79.99, image: "https://picsum.photos/id/26/400/500", category: "hoodies" },
+    { id: 4, name: "Metal Cap (Unisex)", price: 34.99, image: "https://picsum.photos/id/26/400/500?grayscale", category: "accessories" },
+    { id: 5, name: "Outburst Socks Pack", price: 19.99, image: "https://picsum.photos/id/96/400/500", category: "accessories" },
+    { id: 6, name: "Cyberpunk Windbreaker", price: 119.99, image: "https://picsum.photos/id/29/400/500", category: "outerwear" },
+    { id: 7, name: "Deconstructed Denim Jacket", price: 139.99, image: "https://picsum.photos/id/33/400/500", category: "outerwear" },
+    { id: 8, name: "Gradient Mesh Tee", price: 54.99, image: "https://picsum.photos/id/77/400/500", category: "tees" }
+  ];
+
+  let cart = [];
+
+  // helpers
+  function saveCart() { localStorage.setItem('outburst_cart', JSON.stringify(cart)); updateCartBadge(); }
+  function loadCart() { const saved = localStorage.getItem('outburst_cart'); if(saved) cart = JSON.parse(saved); else cart = []; updateCartBadge(); }
+  function updateCartBadge() { const total = cart.reduce((sum,i)=> sum + i.quantity,0); document.getElementById('cartCount').innerText = total; if(document.getElementById('cartModal').classList.contains('open')) renderCartModal(); }
+
+  function addToCart(product) {
+    const existing = cart.find(i => i.id === product.id);
+    if(existing) existing.quantity += 1;
+    else cart.push({ ...product, quantity: 1 });
+    saveCart();
+    if(document.getElementById('cartModal').classList.contains('open')) renderCartModal();
+    showTemporaryMsg("➕ Added: " + product.name);
+  }
+
+  function removeItem(id) {
+    const idx = cart.findIndex(i => i.id === id);
+    if(idx !== -1) {
+      if(cart[idx].quantity > 1) cart[idx].quantity--;
+      else cart.splice(idx,1);
+      saveCart();
+      if(document.getElementById('cartModal').classList.contains('open')) renderCartModal();
+    }
+  }
+  function clearCartFull() { cart = []; saveCart(); if(document.getElementById('cartModal').classList.contains('open')) renderCartModal(); }
+
+  function renderCartModal() {
+    const container = document.getElementById('cartItemsList');
+    const totalSpan = document.getElementById('cartTotalPrice');
+    if(!container) return;
+    if(cart.length===0) { container.innerHTML='<div style="padding:20px;text-align:center;">🛒 no items yet</div>'; totalSpan.innerText='Total: $0.00'; return; }
+    let total=0, html='';
+    cart.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      total+=itemTotal;
+      html+=`<div class="cart-item"><div><strong>${item.name}</strong><br>$${item.price} x ${item.quantity}</div><div>$${itemTotal.toFixed(2)} <button class="remove-cart-item" data-id="${item.id}" style="background:#ff5555aa; border:none; border-radius:30px; padding:4px 12px; margin-left:10px; cursor:pointer;">✖</button></div></div>`;
+    });
+    container.innerHTML = html;
+    totalSpan.innerHTML = `Total: $${total.toFixed(2)}`;
+    document.querySelectorAll('.remove-cart-item').forEach(btn => {
+      btn.addEventListener('click', (e) => { removeItem(parseInt(btn.getAttribute('data-id'))); });
+    });
+  }
+
+  function showTemporaryMsg(msg) {
+    const statusDiv = document.getElementById('orderStatusMsg');
+    if(statusDiv && document.getElementById('cartModal').classList.contains('open')) {
+      statusDiv.innerHTML = msg;
+      setTimeout(() => { if(statusDiv && statusDiv.innerHTML === msg) statusDiv.innerHTML = ''; }, 1500);
+    }
+  }
+
+  function placeOrderCOD() {
+    if(cart.length===0) { showOrderMsg("Cart is empty! add some fire.", false); return; }
+    const name = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const addr = document.getElementById('address').value.trim();
+    if(!name || !phone || !addr) { showOrderMsg("Please fill name, phone & address.", false); return; }
+    const total = cart.reduce((s,i)=> s + (i.price * i.quantity),0).toFixed(2);
+    const orderId = "OB" + Math.floor(Math.random()*90000+10000);
+    showOrderMsg(`✅ ORDER PLACED! (${orderId}) Total $${total} - Pay cash on delivery. Thank you for the outburst!`, true);
+    cart = [];
+    saveCart();
+    if(document.getElementById('cartModal').classList.contains('open')) renderCartModal();
+    document.getElementById('fullName').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('address').value = '';
+    document.getElementById('email').value = '';
+    setTimeout(() => { const msgDiv = document.getElementById('orderStatusMsg'); if(msgDiv && msgDiv.innerHTML.includes("ORDER PLACED")) msgDiv.innerHTML=""; }, 4000);
+  }
+
+  function showOrderMsg(msg, isSuccess) {
+    const div = document.getElementById('orderStatusMsg');
+    div.innerHTML = msg;
+    div.style.background = isSuccess ? '#2e7d32' : '#8b3a3a';
+    setTimeout(() => { if(div.innerHTML === msg) div.innerHTML = ''; div.style.background = '#2a2a2a'; }, 4000);
+  }
+
+  // render product grids (featured + full)
+  function renderProductGrids() {
+    const featuredContainer = document.getElementById('featuredProProducts');
+    const fullContainer = document.getElementById('fullCollectionGrid');
+    if(featuredContainer) {
+      featuredContainer.innerHTML = '';
+      const featuredItems = products.slice(0,4);
+      featuredItems.forEach(p => {
+        featuredContainer.appendChild(createProductCard(p));
+      });
+    }
+    if(fullContainer) {
+      fullContainer.innerHTML = '';
+      products.forEach(p => { fullContainer.appendChild(createProductCard(p)); });
+    }
+  }
+
+  function createProductCard(product) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-img" style="background-image: url('${product.image}'); background-size: cover; background-position: center;">
+        <span class="badge"><i class="fas fa-tag"></i> new drop</span>
+      </div>
+      <div class="product-info">
+        <div class="product-title">${product.name}</div>
+        <div class="product-price">$${product.price.toFixed(2)}</div>
+        <button class="add-to-cart-btn" data-id="${product.id}"><i class="fas fa-bolt"></i> ADD TO BAG</button>
+      </div>
+    `;
+    const btn = card.querySelector('.add-to-cart-btn');
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      addToCart(product);
+    });
+    return card;
+  }
+
+  // ----- NAVIGATION (ONION LAYERS) -----
+  const sections = {
+    home: document.getElementById('homeSection'),
+    collection: document.getElementById('collectionSection'),
+    testimonialsNav: document.getElementById('testimonialsNavSection')
+  };
+  const navLinks = document.querySelectorAll('.nav-link');
+  function activateSection(sectionId) {
+    Object.keys(sections).forEach(key => { sections[key].classList.remove('active-section'); });
+    sections[sectionId].classList.add('active-section');
+    navLinks.forEach(link => {
+      if(link.getAttribute('data-section') === sectionId) link.classList.add('active');
+      else link.classList.remove('active');
+    });
+  }
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const section = link.getAttribute('data-section');
+      if(section && sections[section]) activateSection(section);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  document.getElementById('homeLogoBtn')?.addEventListener('click', () => { activateSection('home'); window.scrollTo({top:0, behavior:'smooth'}); });
+  document.getElementById('exploreCollectionBtn')?.addEventListener('click', () => { activateSection('collection'); window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // modal management
+  const modal = document.getElementById('cartModal');
+  document.getElementById('openCartBtn').addEventListener('click', () => { modal.classList.add('open'); renderCartModal(); });
+  document.getElementById('closeCartBtn').addEventListener('click', () => { modal.classList.remove('open'); });
+  window.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('clearCartBtn')?.addEventListener('click', clearCartFull);
+  document.getElementById('placeOrderBtn')?.addEventListener('click', placeOrderCOD);
+
+  loadCart();
+  renderProductGrids();
+</script>
+</body>
+</html>
